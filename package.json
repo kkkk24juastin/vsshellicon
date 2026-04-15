@@ -1,0 +1,76 @@
+{
+  "name": "shell-runner",
+  "displayName": "Shell Runner",
+  "description": "在 VSCode 中直接运行 Shell 脚本，像 Python 插件一样方便",
+  "version": "0.1.0",
+  "publisher": "shell-runner",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "shellRunner.run",
+        "title": "Run Shell Script",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "shellRunner.run",
+          "when": "resourceExtname == .sh || resourceExtname == .bash || resourceExtname == .zsh || resourceExtname == .ksh",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "shellRunner.run",
+          "when": "resourceExtname == .sh || resourceExtname == .bash || resourceExtname == .zsh || resourceExtname == .ksh",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Shell Runner",
+      "properties": {
+        "shellRunner.interpreter": {
+          "type": "string",
+          "default": "/bin/bash",
+          "description": "Shell 解释器路径"
+        },
+        "shellRunner.clearBeforeRun": {
+          "type": "boolean",
+          "default": false,
+          "description": "运行前是否清空终端"
+        },
+        "shellRunner.saveBeforeRun": {
+          "type": "boolean",
+          "default": true,
+          "description": "运行前是否自动保存文件"
+        },
+        "shellRunner.terminalName": {
+          "type": "string",
+          "default": "Shell Runner",
+          "description": "终端名称"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3"
+  }
+}
